@@ -1,0 +1,454 @@
+ㅤ
+// Monster.java
+import java.util.Random;
+import java.util.Scanner;
+
+public class Monster {
+    private String image = "\uD83E\uDDDF\u200D";
+    private final int x, y;
+    Random r = new Random();
+    Scanner sc = new Scanner(System.in);
+    private boolean defeated = false; // Добавлено: статус победы над монстром
+    private int points = 10; // Базовые очки за монстра
+
+    Monster(int sizeBoard){
+        this.y = r.nextInt(sizeBoard - 1);
+        this.x = r.nextInt(sizeBoard);
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public int getY(){
+        return y;
+    }
+    public int getX(){
+        return x;
+    }
+
+    public boolean conflictPerson(int perX, int perY){
+        return perY == this.y && perX == this.x;
+    }
+
+    public void setImage(){
+        this.image = image;
+    }
+
+    public boolean isDefeated() {
+        return defeated;
+    }
+
+    public void setDefeated(boolean defeated) {
+        this.defeated = defeated;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public void setPoints(int points) {
+        this.points = points;
+    }
+
+    public boolean taskMonster(int difficultGame){
+        if (difficultGame == 1){
+            int firstVar = r.nextInt(100);
+            int secondVar = r.nextInt(100);
+            int trueAnswer = firstVar + secondVar;
+            System.out.println("Реши пример: " + firstVar + " + " + secondVar + " = ?");
+            int perAns = sc.nextInt();
+            if (perAns == trueAnswer){
+                System.out.println("Правильно!");
+                return true;
+            } else {
+                System.out.println("Не правильно!");
+                return false;
+            }
+        } else if (difficultGame == 2){
+            int firstVar = r.nextInt(1000);
+            int secondVar = r.nextInt(1000);
+            int trueAnswer = firstVar + secondVar;
+            System.out.println("Реши пример: " + firstVar + " + " + secondVar + " = ?");
+            int perAns = sc.nextInt();
+            if (perAns == trueAnswer){
+                System.out.println("Правильно!");
+                return true;
+            } else {
+                System.out.println("Не правильно!");
+                return false;
+            }
+        } else if (difficultGame == 3){
+            int firstVar = r.nextInt(15);
+            int secondVar = r.nextInt(15);
+            int trueAnswer = firstVar * secondVar;
+            System.out.println("Реши пример: " + firstVar + " * " + secondVar + " = ?");
+            int perAns = sc.nextInt();
+            if (perAns == trueAnswer){
+                System.out.println("Правильно!");
+                return true;
+            } else {
+                System.out.println("Не правильно!");
+                return false;
+            }
+        } else {
+            System.out.println("Не верная сложность");
+            return false;
+        }
+    }
+}
+
+
+
+
+// BigMonster.java
+import java.util.Random;
+import java.util.Scanner;
+
+public class BigMonster extends Monster {
+    private String image = "\uD83D\uDC79";
+    private Random r = new Random();
+
+    BigMonster(int sizeBoard) {
+        super(sizeBoard);
+        setPoints(50); // Больше очков за босса
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    @Override
+    public boolean taskMonster(int difficultGame) {
+        System.out.println("Решите задачу:");
+        if (difficultGame == 1) {
+            return taskMonster();
+        } else {
+            int x = r.nextInt(10 * (difficultGame - 1), 10 * difficultGame);
+            int y = r.nextInt(10 * (difficultGame - 1), 10 * difficultGame);
+            int z = r.nextInt(100 * (difficultGame - 1), 100 * difficultGame);
+            int trueAnswer = x * y - z;
+            System.out.println("Реши пример: " + x + " * " + y + " - " + z + " = ?");
+            Scanner sc = new Scanner(System.in);
+            int ans = sc.nextInt();
+            if (trueAnswer == ans) {
+                System.out.println("Верно! Ты победил монстра");
+                return true;
+            }
+            System.out.println("Ты проиграл эту битву!");
+            return false;
+        }
+    }
+
+    public boolean taskMonster() {
+        return super.taskMonster(0);
+    }
+}
+
+
+
+
+// Person.java
+import java.util.Random;
+
+public class Person {
+    private int x, y;
+    private String image = "\uD83E\uDDD9\u200D";
+    private int live = 3;
+    private int score = 0; // Добавлено: счет игрока
+    Random r = new Random();
+
+    Person(int size){
+        y = size - 1;
+        x = r.nextInt(size - 1);
+    }
+    Person(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+    Person() {
+        this(1, 1);
+    }
+
+    public int getX() {
+        return x;
+    }
+    public int getY() {
+        return y;
+    }
+    public int getLive() {
+        return live;
+    }
+    public String getImage() {
+        return image;
+    }
+    public int getScore() { // Добавлен геттер для счета
+        return score;
+    }
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public void move(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+    
+    public boolean isMoveCorrect(int x, int y){
+        if (this.x == x && Math.abs(this.y - y) == 1 || this.y == y && Math.abs(this.x - x) == 1){
+            return true;
+        }
+        return false;
+    }
+
+    public void downLive(){
+        if(live < 0){
+            live = 0;
+        } else {
+            live--;
+        }
+    }
+    
+    public void addScore(int points) { // Добавлен метод для добавления очков
+        score += points;
+    }
+    
+    public void resetScore() { // Метод для сброса счета
+        score = 0;
+    }
+}
+
+
+
+
+// Main.java
+import java.util.Random;
+import java.util.Scanner;
+
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+void main() {
+
+    Scanner sc = new Scanner(System.in);
+    Random random = new Random();
+
+    int step = 0;
+    int totalScore = 0; // Общий счет за игру
+
+    int castleX = random.nextInt(2);
+    int castleY = 0;
+
+    int sizeBoard = 5;
+
+    Person person = new Person(sizeBoard);
+
+    String castle = "\uD83C\uDFF0";
+
+    String[][] board = new String[sizeBoard][sizeBoard];
+    for (int y = 0; y < sizeBoard; y++){
+        for(int x = 0; x < sizeBoard; x++){
+            board[y][x] = "  ";
+        }
+    }
+
+    int countMonster = sizeBoard * sizeBoard - sizeBoard - 5;
+    Monster[] arrMonster = new Monster[countMonster + 1];
+    int count = 0;
+    Monster test;
+    while(count <= countMonster){
+        // С небольшим шансом создаем BigMonster
+        if (random.nextInt(10) < 2) { // 20% шанс
+            test = new BigMonster(sizeBoard);
+        } else {
+            test = new Monster(sizeBoard);
+        }
+        if (board[test.getY()][test.getX()].equals("  ")){
+            board[test.getY()][test.getX()] = test.getImage();
+            arrMonster[count] = test;
+            count++;
+        }
+    }
+
+    board[castleY][castleX] = castle;
+
+    System.out.println("Привет! Ты готов начать играть в игру? (Напиши: Да или Нет)" + castle);
+
+    String answer = sc.nextLine();
+
+    switch (answer) {
+        case "Да" :
+            System.out.println("Поехали!");
+            System.out.println("Выбери сложность игры(от 1 до 5):");
+            int difficultGame = sc.nextInt();
+            System.out.println("Выбранная сложность:\t" + difficultGame);
+
+            System.out.println("Количество жизней: " + person.getLive() + " " + person.getImage());
+
+            while (true) {
+                //тело цикла
+
+                board[person.getY()][person.getX()] = person.getImage();
+
+                outputBoard(board, person.getLive(), person.getScore()); // Добавлен вывод счета
+
+                System.out.println("Введите куда будет ходить персонаж(ход возможен только по вертикали и горизонтали на одну клетку;");
+                System.out.println("Координаты персонажа - (x: " + person.getX() + ", y: " + person.getY() + "))");
+                System.out.println("Текущий счет: " + person.getScore() + " очков");
+
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+
+                System.out.println(x + ", " + y);
+
+                if (x != person.getX() && y != person.getY()) {
+                    System.out.println("Некоректный ход!");
+                } else if (person.isMoveCorrect(x, y)) {
+                    if (board[y][x].equals("  ")) {
+                        board[person.getY()][person.getX()] = "  ";
+                        person.move(x, y);
+                        step += 1;
+                        System.out.println("Ход корректный; Новые координаты: " +
+                                person.getX() + ", " + person.getY() + "\nХод номер: " + step);
+                    } else if (board[y][x].equals(castle)) {
+                        totalScore = person.getScore(); // Сохраняем финальный счет
+                        System.out.println("Вы прошли игру!");
+                        System.out.println("Финальный счет: " + totalScore + " очков!");
+                        System.out.println("Количество ходов: " + step);
+                        break;
+                    } else {
+                        //код для задачи от монстра
+                        for (Monster monster : arrMonster) {
+                            if (monster.conflictPerson(x, y) && !monster.isDefeated()) {
+                                if (monster.taskMonster(difficultGame)) {
+
+ㅤ
+board[person.getY()][person.getX()] = "  ";
+                                    person.move(x, y);
+                                    monster.setDefeated(true);
+                                    board[y][x] = "  "; // Убираем монстра с карты
+                                    person.addScore(monster.getPoints()); // Добавляем очки
+                                    System.out.println("Вы получили " + monster.getPoints() + " очков!");
+                                    System.out.println("Текущий счет: " + person.getScore() + " очков");
+                                } else {
+                                    person.downLive();
+                                }
+                                break;
+                            }
+                        }
+
+                    }
+                } else {
+                    System.out.println("Координаты не изменены");
+                }
+
+                if (person.getLive() == 0) {
+                    System.out.println("У вас закончились жизни! Последний шанс...");
+                    if (taskMonster(difficultGame)){
+                        person.downLive(); // Восстанавливаем жизнь (в downLive есть проверка)
+                    } else {
+                        totalScore = person.getScore(); // Сохраняем счет перед завершением
+                        System.out.println("Игра окончена!");
+                        System.out.println("Ваш счет: " + totalScore + " очков");
+                        break;
+                    }
+                } else if (person.getLive() < 0){
+                    totalScore = person.getScore();
+                    System.out.println("Игра окончена!");
+                    System.out.println("Ваш счет: " + totalScore + " очков");
+                    break;
+                }
+            }
+
+            // Выводим итоговую статистику
+            System.out.println("\n=== ИТОГИ ИГРЫ ===");
+            System.out.println("Финальный счет: " + totalScore + " очков");
+            System.out.println("Количество ходов: " + step);
+            System.out.println("Оставшиеся жизни: " + Math.max(person.getLive(), 0));
+            
+            // Оцениваем результат
+            if (totalScore >= 100) {
+                System.out.println("Отличный результат! Вы настоящий математический гений!");
+            } else if (totalScore >= 50) {
+                System.out.println("Хороший результат! Продолжайте в том же духе!");
+            } else {
+                System.out.println("Неплохо! Попробуйте еще раз, чтобы улучшить результат!");
+            }
+            break;
+
+        case "Нет" :
+            //реализация закрытия игры
+            System.out.println("До свидания(");
+            break;
+        default:
+            System.out.println("Ошибка! Не верное значение \n Осталось 2 попытки");
+
+    }
+
+}
+static boolean taskMonster(int key) {
+    Random random = new Random();
+    Scanner sc = new Scanner(System.in);
+    if (key == 1){
+        int firstVar = random.nextInt(100);
+        int secondVar = random.nextInt(100);
+        int trueAnswer = firstVar + secondVar;
+        System.out.println("Реши пример: " + firstVar + " + " + secondVar + " = ?");
+        int perAns = sc.nextInt();
+        if (perAns == trueAnswer){
+            System.out.println("Правильно! Вы получаете дополнительную жизнь!");
+            return true;
+        } else {
+            System.out.println("Не правильно!");
+            return false;
+        }
+    } else if (key == 2){
+        int firstVar = random.nextInt(1000);
+        int secondVar = random.nextInt(1000);
+        int trueAnswer = firstVar + secondVar;
+        System.out.println("Реши пример: " + firstVar + " + " + secondVar + " = ?");
+        int perAns = sc.nextInt();
+        if (perAns == trueAnswer){
+
+ㅤ, [30.12.2025 20:27]
+System.out.println("Правильно! Вы получаете дополнительную жизнь!");
+            return true;
+        } else {
+            System.out.println("Не правильно!");
+            return false;
+        }
+    } else if (key == 3){
+        int firstVar = random.nextInt(100);
+        int secondVar = random.nextInt(100);
+        int trueAnswer = firstVar * secondVar;
+        System.out.println("Реши пример: " + firstVar + " * " + secondVar + " = ?");
+        int perAns = sc.nextInt();
+        if (perAns == trueAnswer){
+            System.out.println("Правильно! Вы получаете дополнительную жизнь!");
+            return true;
+        } else {
+            System.out.println("Не правильно!");
+            return false;
+        }
+    } else {
+        System.out.println("Не верная сложность");
+        return false;
+    }
+}
+
+static void outputBoard(String[][] board, int personLive, int score){
+    String leftBlock = "| ";
+    String rightBlock = "|";
+    String wall = "+ —— + —— + —— + —— + —— +";
+
+    for (String[] raw : board) {
+        System.out.println(wall);
+        for (String col : raw) {
+            System.out.print(leftBlock + col + " ");
+        }
+        System.out.println(rightBlock);
+    }
+    System.out.println(wall);
+
+    System.out.println("Количество жизней: " + personLive + " " + "\u2764");
+    System.out.println("Счет: " + score + " очков \uD83C\uDFC6");
+}
